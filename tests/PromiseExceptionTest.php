@@ -74,9 +74,10 @@ final class PromiseExceptionTest extends TestCase
             [$request, new GuzzleExceptions\ServerException('foo', $request, $response), HttpException::class],
             [$request, new GuzzleExceptions\ResponseTransferException('foo', $request, $response), HttpException::class],
             [$request, new GuzzleExceptions\ResponseTimeoutException('foo', $request, $response), HttpException::class],
+            // other Guzzle transfer exceptions carry the request
+            [$request, new GuzzleExceptions\TransferException('foo', $request), RequestException::class],
+            [$request, new GuzzleExceptions\HandlerClosedException('foo', $request), RequestException::class],
             // other Guzzle exceptions
-            [$request, new GuzzleExceptions\TransferException('foo', $request), TransferException::class],
-            [$request, new GuzzleExceptions\HandlerClosedException('foo', $request), TransferException::class],
             [$request, new GuzzleExceptions\InvalidArgumentException('foo'), TransferException::class],
             // Non PSR-18 Exceptions thrown
             [$request, new \Exception('foo'), TransferException::class],
