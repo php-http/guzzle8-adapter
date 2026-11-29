@@ -9,7 +9,7 @@ use GuzzleHttp\Handler\CurlHandler;
 /**
  * @author Joel Wurtz <joel.wurtz@gmail.com>
  */
-class CurlHttpAsyncAdapter extends AbstractHttpAsyncAdapter
+class CurlHttpAsyncAdapterTest extends AbstractHttpAsyncAdapter
 {
     protected function createHandler()
     {

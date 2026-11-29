@@ -118,7 +118,8 @@ final class Promise implements HttpPromise
             );
         }
 
-        if ($exception instanceof GuzzleExceptions\RequestException) {
+        // Every other transfer failure carries the request (e.g. RequestException, HandlerClosedException)
+        if ($exception instanceof GuzzleExceptions\TransferException) {
             return new HttplugException\RequestException($exception->getMessage(), $exception->getRequest(), $exception);
         }
 

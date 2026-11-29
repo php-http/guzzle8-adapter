@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Http\Adapter\Guzzle8\Tests;
 
-use GuzzleHttp\Handler\CurlMultiHandler;
+use GuzzleHttp\Handler\StreamHandler;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class MultiCurlHttpAdapter extends AbstractHttpAdapter
+class StreamHttpAdapterTest extends AbstractHttpAdapter
 {
     protected function createHandler()
     {
-        return new CurlMultiHandler();
+        return new StreamHandler();
     }
 }
